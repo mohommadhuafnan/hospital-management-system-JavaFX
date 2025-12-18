@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hospital.controllers.DashboardController">
+    <top>
+        <VBox prefHeight="58.0" prefWidth="887.0" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label style="-fx-text-fill: white;" text="🏥 Hospital Management System">
+                    <font>
+                        <Font name="System Bold" size="20" />
+                    </font>
+                </Label>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label fx:id="welcomeLabel" style="-fx-text-fill: white;" />
+                    <Label fx:id="roleLabel" style="-fx-text-fill: #ecf0f1;" />
+                    <Label fx:id="timeLabel" style="-fx-text-fill: #ecf0f1;" />
+                    <Button onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Logout" />
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #34495e; -fx-padding: 15; -fx-min-width: 200;">
+            <Label style="-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;" text="Navigation" />
+            <Separator style="-fx-background-color: #7f8c8d;" />
+
+            <Button fx:id="patientButton" onAction="#loadPatientManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left; -fx-pref-width: 200; -fx-pref-height: 30;" text="👤 Patient Management">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+
+            <Button fx:id="appointmentButton" onAction="#loadAppointmentManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left; -fx-pref-width: 200; -fx-pref-height: 30;" text="📅 Appointment">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+
+            <Button fx:id="doctorButton" onAction="#loadDoctorManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left; -fx-pref-width: 200; -fx-pref-height: 30;" text="👨‍⚕️ Doctor Management">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+
+            <Button fx:id="billingButton" onAction="#loadBillingManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left; -fx-pref-width: 200; -fx-pref-height: 30;" text="💰 Billing">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+
+            <Button fx:id="labButton" onAction="#loadLabManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left; -fx-pref-width: 200; -fx-pref-height: 30;" text="🔬 Laboratory">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+
+            <Button fx:id="pharmacyButton" onAction="#loadPharmacyManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left; -fx-pref-width: 200; -fx-pref-height: 30;" text="💊 Pharmacy">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+
+            <Button fx:id="reportButton" onAction="#loadReportManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: center-left; -fx-pref-width: 200; -fx-pref-height: 30;" text="📊 Reports">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+
+            <Separator style="-fx-background-color: #7f8c8d;" />
+
+            <Button onAction="#refreshDashboard" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 200; -fx-pref-height: 30;" text="🔄 Refresh Dashboard">
+            <font>
+               <Font size="14.0" />
+            </font></Button>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane fx:id="mainPane">
+            <center>
+                <VBox alignment="CENTER" spacing="20" style="-fx-padding: 20;">
+                    <Label style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Dashboard Overview" />
+
+                    <HBox alignment="CENTER" spacing="20">
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Total Patients" />
+                            <Label fx:id="totalPatientsLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="0" />
+                        </VBox>
+
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Total Doctors" />
+                            <Label fx:id="totalDoctorsLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="0" />
+                        </VBox>
+
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Today's Appointments" />
+                            <Label fx:id="todayAppointmentsLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="0" />
+                        </VBox>
+
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Total Revenue" />
+                            <Label fx:id="totalRevenueLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="rs: " />
+                        </VBox>
+                    </HBox>
+
+                    <HBox alignment="CENTER" spacing="20">
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Pending Amount" />
+                            <Label fx:id="pendingAmountLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #e74c3c;" text="rs: " />
+                        </VBox>
+
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Total Bills" />
+                            <Label fx:id="totalBillsLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="0" />
+                        </VBox>
+
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Lab Tests" />
+                            <HBox spacing="10">
+                                <VBox>
+                                    <Label style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;" text="Pending" />
+                                    <Label fx:id="pendingTestsLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #e67e22;" text="0" />
+                                </VBox>
+                                <VBox>
+                                    <Label style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;" text="Completed" />
+                                    <Label fx:id="completedTestsLabel" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="0" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <HBox alignment="CENTER" spacing="20">
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Pharmacy Inventory" />
+                            <Label fx:id="totalMedicinesLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="0" />
+                            <Label fx:id="lowStockLabel" style="-fx-font-size: 12; -fx-text-fill: #e74c3c;" text="0 low stock" />
+                        </VBox>
+
+                        <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                            <Label style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" text="Inventory Value" />
+                            <Label fx:id="inventoryValueLabel" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="rs: " />
+                        </VBox>
+                    </HBox>
+
+                    <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 14; -fx-wrap-text: true; -fx-text-alignment: center;" text="Welcome to Hospital Management System. Select a module from the left navigation menu to begin." wrapText="true" />
+                </VBox>
+            </center>
+        </BorderPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+            <Label style="-fx-text-fill: #7f8c8d;" text="© 2025 Mohommadhu Afnan SEUSL" />
+        </HBox>
+    </bottom>
+</BorderPane>

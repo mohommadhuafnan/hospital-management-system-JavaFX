@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.hospital.controllers.PharmacyController"
+      spacing="10" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+    <Label text="Pharmacy Management" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+    <Separator />
+
+    <!-- Search Section -->
+    <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label text="Search Medicines" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search by medicine name or generic name"
+                       style="-fx-pref-width: 250; -fx-background-radius: 3;" />
+
+            <Label text="Category:" style="-fx-text-fill: #2c3e50;" />
+            <ComboBox fx:id="categoryFilterCombo" prefWidth="150" style="-fx-background-radius: 3;" />
+
+            <Button fx:id="searchButton" text="Search" onAction="#handleSearch"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 80;" />
+            <Button fx:id="clearButton" text="Clear" onAction="#handleClearSearch"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 80;" />
+            <Button fx:id="lowStockButton" text="Low Stock" onAction="#showLowStock"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 90;" />
+            <Button fx:id="expiredButton" text="Expired" onAction="#showExpired"
+                    style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 80;" />
+            <Button text="Refresh" onAction="#refreshData"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 80;" />
+        </HBox>
+    </VBox>
+
+    <!-- Medicines Table -->
+    <TableView fx:id="medicinesTable" style="-fx-pref-height: 300; -fx-background-color: white; -fx-background-radius: 5;">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50" style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="nameColumn" text="Medicine Name" prefWidth="180" />
+            <TableColumn fx:id="genericNameColumn" text="Generic Name" prefWidth="180" />
+            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="120" />
+            <TableColumn fx:id="quantityColumn" text="Quantity" prefWidth="80" style="-fx-alignment: CENTER;" />
+            <TableColumn fx:id="priceColumn" text="Price" prefWidth="100" style="-fx-alignment: CENTER_RIGHT;" />
+            <TableColumn fx:id="expiryColumn" text="Expiry Date" prefWidth="100" style="-fx-alignment: CENTER;" />
+        </columns>
+        <style>
+            -fx-table-cell-border-color: transparent;
+            -fx-table-header-border-color: #bdc3c7;
+        </style>
+    </TableView>
+
+    <!-- Medicine Form -->
+    <VBox spacing="15" style="-fx-background-color: #ffffff; -fx-padding: 20; -fx-background-radius: 5;">
+        <Label text="Medicine Details" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+
+        <HBox spacing="20">
+            <VBox spacing="10" style="-fx-pref-width: 300;">
+                <Label text="Medicine Name *" style="-fx-text-fill: #2c3e50;" />
+                <TextField fx:id="medicineNameField" promptText="Enter medicine name"
+                           style="-fx-background-radius: 3;" />
+
+                <Label text="Category" style="-fx-text-fill: #2c3e50;" />
+                <TextField fx:id="categoryField" promptText="e.g., Antibiotic"
+                           style="-fx-background-radius: 3;" />
+
+                <Label text="Quantity *" style="-fx-text-fill: #2c3e50;" />
+                <TextField fx:id="quantityField" promptText="0"
+                           style="-fx-background-radius: 3;" />
+
+                <Label text="Expiry Date" style="-fx-text-fill: #2c3e50;" />
+                <DatePicker fx:id="expiryDatePicker" style="-fx-background-radius: 3;" />
+            </VBox>
+
+            <VBox spacing="10" style="-fx-pref-width: 300;">
+                <Label text="Generic Name" style="-fx-text-fill: #2c3e50;" />
+                <TextField fx:id="genericNameField" promptText="Enter generic name"
+                           style="-fx-background-radius: 3;" />
+
+                <Label text="Manufacturer" style="-fx-text-fill: #2c3e50;" />
+                <TextField fx:id="manufacturerField" promptText="Enter manufacturer"
+                           style="-fx-background-radius: 3;" />
+
+                <Label text="Unit Price *" style="-fx-text-fill: #2c3e50;" />
+                <TextField fx:id="unitPriceField" promptText="0.00"
+                           style="-fx-background-radius: 3;" />
+
+                <Label text="Reorder Level" style="-fx-text-fill: #2c3e50;" />
+                <TextField fx:id="reorderLevelField" promptText="10"
+                           style="-fx-background-radius: 3;" />
+            </VBox>
+        </HBox>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" style="-fx-padding: 10 0 0 0;">
+            <Button fx:id="addButton" text="Add Medicine" onAction="#handleAddMedicine"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 120;" />
+            <Button fx:id="updateButton" text="Update" onAction="#handleUpdateMedicine"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 120;" />
+            <Button fx:id="deleteButton" text="Delete" onAction="#handleDeleteMedicine"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 120;" />
+            <Button fx:id="clearFormButton" text="Clear Form" onAction="#handleClearForm"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 120;" />
+            <Button fx:id="restockButton" text="Restock" onAction="#handleRestock"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 120;" />
+            <Button text="Calculate Value" onAction="#calculateTotalValue"
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-background-radius: 3; -fx-pref-width: 120;" />
+        </HBox>
+    </VBox>
+
+</VBox>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.hospital.controllers.AppointmentController"
+      spacing="10" style="-fx-padding: 20;">
+
+    <Label text="Appointment Management" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+    <Separator />
+
+    <!-- Filter Section -->
+    <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label text="Filter Appointments" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Date:" />
+            <DatePicker fx:id="filterDatePicker" />
+
+            <Label text="Status:" />
+            <ComboBox fx:id="statusFilterCombo" prefWidth="150" />
+
+            <Button fx:id="filterButton" text="Filter" onAction="#handleFilter"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+            <Button fx:id="clearFilterButton" text="Clear" onAction="#handleClearFilter"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white;" />
+            <Button text="Calendar View" onAction="#viewCalendar"
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white;" />
+            <Button text="Refresh" onAction="#refreshData"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white;" />
+        </HBox>
+    </VBox>
+
+    <!-- Appointment Table -->
+    <TableView fx:id="appointmentsTable" style="-fx-pref-height: 250;">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50">
+                <cellValueFactory>
+                    <PropertyValueFactory property="appointmentId" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="patientColumn" text="Patient" prefWidth="150">
+                <cellValueFactory>
+                    <PropertyValueFactory property="patientName" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="doctorColumn" text="Doctor" prefWidth="150">
+                <cellValueFactory>
+                    <PropertyValueFactory property="doctorName" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="dateColumn" text="Date" prefWidth="100">
+                <cellValueFactory>
+                    <PropertyValueFactory property="appointmentDate" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="timeColumn" text="Time" prefWidth="80">
+                <cellValueFactory>
+                    <PropertyValueFactory property="appointmentTime" />
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100">
+                <cellValueFactory>
+                    <PropertyValueFactory property="status" />
+                </cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+
+    <!-- Appointment Form -->
+    <VBox spacing="15" style="-fx-background-color: #f8f9fa; -fx-padding: 20; -fx-background-radius: 5;">
+        <Label text="Schedule Appointment" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+
+        <HBox spacing="20">
+            <VBox spacing="10">
+                <Label text="Patient *" />
+                <ComboBox fx:id="patientCombo" promptText="Select patient"
+                          style="-fx-pref-width: 250;" />
+
+                <Label text="Appointment Date *" />
+                <DatePicker fx:id="appointmentDatePicker" style="-fx-pref-width: 250;" />
+
+                <Label text="Reason" />
+                <TextArea fx:id="reasonArea" promptText="Enter reason for appointment"
+                          style="-fx-pref-width: 250; -fx-pref-height: 80;" />
+            </VBox>
+
+            <VBox spacing="10">
+                <Label text="Doctor *" />
+                <ComboBox fx:id="doctorCombo" promptText="Select doctor"
+                          style="-fx-pref-width: 250;" />
+
+                <Label text="Appointment Time *" />
+                <ComboBox fx:id="timeCombo" promptText="Select time"
+                          style="-fx-pref-width: 250;" />
+
+                <Label text="Status" />
+                <ComboBox fx:id="statusCombo" style="-fx-pref-width: 250;" />
+            </VBox>
+        </HBox>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" style="-fx-padding: 10 0 0 0;">
+            <Button fx:id="scheduleButton" text="Schedule" onAction="#handleSchedule"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-pref-width: 120;" />
+            <Button fx:id="updateButton" text="Update" onAction="#handleUpdate"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-pref-width: 120;" />
+            <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"
+                    style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-pref-width: 120;" />
+            <Button fx:id="deleteButton" text="Delete" onAction="#handleDelete"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-pref-width: 120;" />
+            <Button fx:id="clearFormButton" text="Clear Form" onAction="#handleClearForm"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-pref-width: 120;" />
+        </HBox>
+    </VBox>
+
+</VBox>

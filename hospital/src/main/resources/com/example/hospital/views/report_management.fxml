@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.hospital.controllers.ReportController" spacing="10" style="-fx-padding: 20;">
+
+    <Label text="Reports &amp; Analytics" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+    <Separator />
+
+    <TabPane fx:id="reportTabPane" tabClosingPolicy="UNAVAILABLE">
+
+        <!-- Dashboard Tab -->
+        <Tab text="Dashboard">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <Label text="System Overview" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+
+                <HBox spacing="20">
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Patients" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalPatientsLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Doctors" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalDoctorsLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Appointments" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalAppointmentsLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Today's Appointments" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="todayAppointmentsLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="20">
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Revenue" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalRevenueLabel" text="Rs: " style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Pending Amount" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="pendingAmountLabel" text="Rs: " style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #e74c3c;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Bills" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalBillsLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="20">
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Lab Tests" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <HBox spacing="10">
+                            <VBox>
+                                <Label text="Pending" style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;" />
+                                <Label fx:id="pendingTestsLabel" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #e67e22;" />
+                            </VBox>
+                            <VBox>
+                                <Label text="Completed" style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;" />
+                                <Label fx:id="completedTestsLabel" text="0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Pharmacy" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalMedicinesLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                        <Label fx:id="lowStockLabel" text="0 low stock" style="-fx-font-size: 12; -fx-text-fill: #e74c3c;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Inventory Value" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="inventoryValueLabel" text="Rs: " style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Button text="Refresh Dashboard" onAction="#refreshAll"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!-- Financial Report Tab -->
+        <Tab text="Financial Report">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <Label text="Financial Reports" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="From:" />
+                    <DatePicker fx:id="financialFromDate" />
+
+                    <Label text="To:" />
+                    <DatePicker fx:id="financialToDate" />
+
+                    <Button fx:id="generateFinancialButton" text="Generate Report"
+                            onAction="#generateFinancialReport"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                </HBox>
+
+                <VBox fx:id="financialChartContainer" spacing="10"
+                      style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5;" />
+
+                <HBox spacing="20">
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Billed" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalBilledLabel" text="Rs: " style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Paid" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalPaidLabel" text="Rs: " style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Pending" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalPendingLabel" text="Rs: " style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #e74c3c;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Transactions" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalTransactionsLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Button text="Export to PDF" onAction="#exportToPDF"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
+                    <Button text="Export to Excel" onAction="#exportToExcel"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+                    <Button text="Print Report" onAction="#printReport"
+                            style="-fx-background-color: #f39c12; -fx-text-fill: white;" />
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!-- Inventory Report Tab -->
+        <Tab text="Inventory Report">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <Label text="Inventory Reports" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+
+                <Button text="Generate Inventory Report" onAction="#generateInventoryReport"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+
+                <VBox fx:id="inventoryChartContainer" spacing="10"
+                      style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5;" />
+
+                <HBox spacing="20">
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Inventory Value" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalInventoryValueLabel" text="Rs: " style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #27ae60;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Total Medicines" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="totalMedicineCountLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Low Stock" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="lowStockCountLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #e67e22;" />
+                    </VBox>
+
+                    <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                        <Label text="Expired" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;" />
+                        <Label fx:id="expiredCountLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #e74c3c;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!-- Appointment Report Tab -->
+        <Tab text="Appointment Report">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <Label text="Appointment Reports" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Date:" />
+                    <DatePicker fx:id="appointmentDatePicker" />
+
+                    <Button fx:id="generateAppointmentButton" text="Generate Daily Report"
+                            onAction="#generateAppointmentReport"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                </HBox>
+
+                <TableView fx:id="appointmentTable" style="-fx-pref-height: 300;">
+                    <!-- Table columns would be defined here -->
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Patient Report Tab -->
+        <Tab text="Patient Report">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <Label text="Patient Reports" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Report Type:" />
+                    <ComboBox fx:id="patientReportType" prefWidth="200" />
+
+                    <Button fx:id="generatePatientButton" text="Generate Report"
+                            onAction="#generatePatientReport"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;" />
+                </HBox>
+
+                <TableView fx:id="patientTable" style="-fx-pref-height: 300;">
+                    <!-- Table columns would be defined here -->
+                </TableView>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+
+</VBox>

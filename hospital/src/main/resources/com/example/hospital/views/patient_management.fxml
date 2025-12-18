@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.hospital.controllers.PatientController"
+      spacing="10"
+      style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+    <Label text="Patient Management System"
+           style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+    <Separator />
+
+    <!-- Search Section -->
+    <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 15; -fx-background-radius: 10;">
+        <Label text="Search Patients" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search by name, phone, or ID"
+                       style="-fx-pref-width: 300; -fx-background-radius: 5;" />
+            <Button fx:id="searchButton" text="Search" onAction="#handleSearch"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 80;" />
+            <Button fx:id="clearButton" text="Clear" onAction="#handleClearSearch"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 80;" />
+            <Button text="Export CSV" onAction="#exportToCSV"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 100;" />
+            <Button text="Print Report" onAction="#printReport"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 100;" />
+        </HBox>
+    </VBox>
+
+    <!-- Patient Table - ALL COLUMNS ARE DEFINED HERE -->
+    <TableView fx:id="patientsTable" style="-fx-pref-height: 250; -fx-background-color: white; -fx-background-radius: 10;">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="80" resizable="true" />
+            <TableColumn fx:id="nameColumn" text="Name" prefWidth="200" resizable="true" />
+            <TableColumn fx:id="genderColumn" text="Gender" prefWidth="100" resizable="true" />
+            <TableColumn fx:id="ageColumn" text="Age" prefWidth="80" resizable="true" />
+            <TableColumn fx:id="phoneColumn" text="Phone" prefWidth="150" resizable="true" />
+            <TableColumn fx:id="bloodGroupColumn" text="Blood Group" prefWidth="120" resizable="true" />
+        </columns>
+        <style>
+            -fx-border-color: #ddd;
+            -fx-border-radius: 10;
+            -fx-padding: 5;
+        </style>
+    </TableView>
+
+    <!-- Patient Form -->
+    <VBox spacing="15" style="-fx-background-color: #ffffff; -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Patient Details" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+
+        <HBox spacing="20">
+            <!-- Column 1 -->
+            <VBox spacing="10">
+                <Label text="First Name *" style="-fx-font-weight: bold;" />
+                <TextField fx:id="firstNameField" promptText="Enter first name"
+                           style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+
+                <Label text="Gender *" style="-fx-font-weight: bold;" />
+                <ComboBox fx:id="genderCombo" promptText="Select Gender"
+                          style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+
+                <Label text="Blood Group" />
+                <TextField fx:id="bloodGroupField" promptText="e.g., A+, B-, O+"
+                           style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+
+                <Label text="Email" />
+                <TextField fx:id="emailField" promptText="Enter email"
+                           style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+
+                <Label text="Emergency Contact" />
+                <TextField fx:id="emergencyContactField" promptText="Emergency phone number"
+                           style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+            </VBox>
+
+            <!-- Column 2 -->
+            <VBox spacing="10">
+                <Label text="Last Name *" style="-fx-font-weight: bold;" />
+                <TextField fx:id="lastNameField" promptText="Enter last name"
+                           style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+
+                <Label text="Date of Birth *" style="-fx-font-weight: bold;" />
+                <DatePicker fx:id="dobPicker" style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+
+                <Label text="Phone *" style="-fx-font-weight: bold;" />
+                <TextField fx:id="phoneField" promptText="Enter phone number"
+                           style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+
+                <Label text="Address" />
+                <TextArea fx:id="addressArea" promptText="Enter full address"
+                          style="-fx-pref-width: 200; -fx-pref-height: 80; -fx-background-radius: 5;" />
+            </VBox>
+
+            <!-- Column 3 -->
+            <VBox spacing="10">
+                <Label text="Medical History" />
+                <TextArea fx:id="medicalHistoryArea" promptText="Enter medical history"
+                          style="-fx-pref-width: 300; -fx-pref-height: 100; -fx-background-radius: 5;" />
+
+                <Label text="Allergies" />
+                <TextArea fx:id="allergiesArea" promptText="Enter allergies (if any)"
+                          style="-fx-pref-width: 300; -fx-pref-height: 100; -fx-background-radius: 5;" />
+            </VBox>
+        </HBox>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" style="-fx-padding: 15 0 0 0; -fx-alignment: CENTER;">
+            <Button fx:id="addButton" text="Add Patient" onAction="#handleAddPatient"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 120; -fx-font-weight: bold;" />
+            <Button fx:id="updateButton" text="Update" onAction="#handleUpdatePatient"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 120; -fx-font-weight: bold;" />
+            <Button fx:id="deleteButton" text="Delete" onAction="#handleDeletePatient"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 120; -fx-font-weight: bold;" />
+            <Button fx:id="clearFormButton" text="Clear Form" onAction="#handleClearForm"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 5; -fx-pref-width: 120; -fx-font-weight: bold;" />
+        </HBox>
+    </VBox>
+
+</VBox>
